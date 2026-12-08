@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex, nofollow">
+<title>Send in an event | Bridgeway Events</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Montserrat:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--burg:#660000;--burg-deep:#520000;--night:#272727;--soft:#F5F7F9;--frost:#E8ECF0;--gold:#FACE1E;--support:#5A606D;--line:#DDE2E8;--edge:#737B83;--err:#9B1C1C;--r:10px;
+--sans:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--serif:"DM Serif Display",Georgia,"Times New Roman",serif;
+--shadow:0 1px 2px rgba(0,0,0,.20),0 4px 10px rgba(0,0,0,.12)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--soft);color:var(--night);font:400 1rem/1.55 var(--sans)}
+.top{background:var(--burg-deep);color:#fff}
+.top .in{max-width:640px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:12px}
+.top img{height:34px;width:auto;display:block}
+.top span{font-weight:500;font-size:.9375rem;letter-spacing:.01em}
+main{max-width:640px;margin:0 auto;padding:28px 20px 56px}
+h1{margin:0 0 6px;font:400 1.75rem/1.2 var(--serif)}
+.sub{margin:0 0 22px;color:var(--support)}
+.card{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:24px 20px}
+.f{margin:0 0 20px}
+label,.lbl{display:block;margin:0 0 4px;font-weight:600;font-size:.9375rem}
+.opt{font-weight:400;color:var(--support)}
+.help{margin:0 0 6px;color:var(--support);font-size:.875rem}
+input,select,textarea{display:block;width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--edge);border-radius:var(--r);background:#fff;color:var(--night);font:400 1rem/1.4 var(--sans)}
+textarea{min-height:104px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,.btn:focus-visible,.demo button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row2{display:grid;gap:20px}
+.err{display:none;margin:6px 0 0;color:var(--err);font-weight:500;font-size:.875rem}
+.f.bad input,.f.bad select,.f.bad textarea{border-color:var(--err)}
+.f.bad .err{display:block}
+.count{margin:4px 0 0;text-align:right;color:var(--support);font-size:.8125rem}
+.btn{width:100%;min-height:52px;padding:0 24px;border-radius:var(--r);border:2px solid var(--burg);background:var(--burg);color:#fff;font:600 1rem/1 var(--sans);letter-spacing:.01em;cursor:pointer;transition:background .18s}
+.btn:hover{background:var(--burg-deep);border-color:var(--burg-deep)}
+.note{margin:14px 0 0;color:var(--support);font-size:.875rem;text-align:center}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done{text-align:center;padding:12px 4px}
+.done h2{margin:0 0 8px;font:400 1.5rem/1.25 var(--serif)}
+.done p{margin:0 0 10px}
+.tick{width:56px;height:56px;border-radius:50%;background:var(--burg);color:#fff;display:grid;place-items:center;margin:0 auto 14px;font-size:1.75rem;line-height:1}
+.btn.again{background:#fff;color:var(--burg);margin-top:8px}
+.btn.again:hover{background:var(--frost)}
+[hidden]{display:none!important}
+.demo{max-width:640px;margin:0 auto;padding:12px 20px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9375rem}
+.demo b{font-weight:600}
+.demo button{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#fff;color:var(--night);font:500 .9375rem/1 var(--sans);cursor:pointer;box-shadow:var(--shadow)}
+.demo button[aria-pressed=true]{background:var(--burg);color:#fff}
+@media (min-width:700px){h1{font-size:2.125rem}.card{padding:32px}main{padding-top:40px}.row2{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><img src="img/glyph-white.svg" alt="" width="70" height="34"><span>Bridgeway Events</span></div></header>
+
+<div class="demo" role="group" aria-label="Drawing only"><b>For this drawing only:</b>
+<button type="button" data-s="form" aria-pressed="true">The form</button>
+<button type="button" data-s="thanks" aria-pressed="false">After sending</button>
+<button type="button" data-s="old" aria-pressed="false">Link stopped working</button></div>
+
+<main>
+<section id="s-form" aria-labelledby="t-form">
+<h1 id="t-form">Tell us about your event</h1>
+<p class="sub">Fill this in and Pastor will look it over. Once he approves it, it appears on the church website.</p>
+<form class="card" id="form" novalidate>
+<div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" tabindex="-1" autocomplete="off"></label></div>
+
+<div class="f" data-req><label for="name">Event name</label><input id="name" type="text" autocomplete="off"><p class="err">Please add the event name.</p></div>
+
+<div class="f" data-req><label for="min">Ministry or group</label>
+<select id="min"><option value="">Choose one</option><option>Men</option><option>Women</option><option>Youth</option><option>Children</option><option>Families</option><option>Seniors</option><option>Whole church</option><option>Other</option></select><p class="err">Please choose a ministry or group.</p></div>
+
+<div class="f" data-req><label for="where">Where</label><input id="where" type="text" autocomplete="off"><p class="err">Please say where it is.</p></div>
+
+<div class="f" data-req><label for="what">What it is</label><p class="help">One or two sentences, so people know what to expect.</p>
+<textarea id="what" maxlength="240"></textarea><p class="count"><span id="cnt">0</span> of 240</p><p class="err">Please tell us a little about it.</p></div>
+
+<div class="row2">
+<div class="f" data-req><label for="date">Date</label><input id="date" type="date"><p class="err">Please choose the date.</p></div>
+<div class="f" data-req><label for="start">Start time</label><input id="start" type="time"><p class="err">Please choose a start time.</p></div>
+</div>
+<div class="row2">
+<div class="f"><label for="end">End time <span class="opt">(optional)</span></label><input id="end" type="time"></div>
+<div class="f"><label for="cost">Cost <span class="opt">(optional)</span></label><input id="cost" type="text" placeholder="Free, or $10" autocomplete="off"></div>
+</div>
+
+<div class="f" data-req><label for="who">Who should people contact?</label><p class="help">Your name and a phone number or email. This shows on the website.</p>
+<input id="who" type="text" autocomplete="off"><p class="err">Please add a name and phone number or email.</p></div>
+
+<div class="f"><label for="link">Sign-up link <span class="opt">(optional)</span></label><input id="link" type="url" inputmode="url" placeholder="https://" autocomplete="off"></div>
+<div class="f"><label for="pic">Picture link <span class="opt">(optional)</span></label><p class="help">A link to a flyer or photo, if you have one.</p><input id="pic" type="url" inputmode="url" placeholder="https://" autocomplete="off"></div>
+
+<p class="err" id="formerr" style="display:block;margin:0 0 12px" hidden>That did not send. Please check your connection and try again.</p>
+<button class="btn" type="submit" id="go">Send to Pastor</button>
+<p class="note">You do not need to sign in. Nothing shows on the website until Pastor approves it.</p>
+</form>
+</section>
+
+<section class="card done" id="s-thanks" aria-live="polite" hidden>
+<div class="tick" aria-hidden="true">&#10003;</div>
+<h2>Thank you. Your event has been sent.</h2>
+<p>Pastor will look it over. Once he approves it, it will appear on the church website.</p>
+<button class="btn again" type="button" data-s="form">Send in another event</button>
+</section>
+
+<section class="card done" id="s-old" aria-live="polite" hidden>
+<h2>This link has stopped working</h2>
+<p>Please ask Bill for the newest link to send in your event.</p>
+</section>
+</main>
+
+<script>
+(function(){
+var API='https://script.google.com/macros/s/AKfycbwH0H5wqqU9KBcA98giyUJ6OmY4LZoWk90g8lxXAlBWr7_fcCDdmCws-CNoo4B-AeSY/exec',q=new URLSearchParams(location.search),demo=q.get('demo')==='1';
+if(!demo){var dm=document.querySelector('.demo');if(dm)dm.hidden=true}
+var MON=['January','February','March','April','May','June','July','August','September','October','November','December'],DAY=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function ymd(s){var p=String(s).split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]))}
+function t12(t){return String(t).replace(/ ?(AM|PM)/i,function(m,a){return a.toLowerCase()}).replace(':00','')}
+function when(e){var d=ymd(e.date),s=DAY[d.getUTCDay()]+' '+d.getUTCDate()+' '+MON[d.getUTCMonth()];if(e.start)s+=', '+t12(e.start)+(e.end?' to '+t12(e.end):'');return s}
+function dm(s){var d=ymd(s);return d.getUTCDate()+' '+MON[d.getUTCMonth()]}
+function post(o){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)}).then(function(r){return r.json()})}
+
+var key=q.get('k')||'',ids=['form','thanks','old'];
+function show(x){ids.forEach(function(i){document.getElementById('s-'+i).hidden=(i!==x)});
+ document.querySelectorAll('.demo [data-s]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.s===x)});window.scrollTo(0,0)}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(b)show(b.dataset.s)});
+var what=document.getElementById('what'),cnt=document.getElementById('cnt'),form=document.getElementById('form'),go=document.getElementById('go'),fe=document.getElementById('formerr');
+what.addEventListener('input',function(){cnt.textContent=what.value.length});
+function to12(t){if(!t)return'';var p=t.split(':'),h=+p[0],a=h>=12?'PM':'AM';h=h%12||12;return h+':'+p[1]+' '+a}
+function v(id){return document.getElementById(id).value.trim()}
+form.addEventListener('submit',function(e){e.preventDefault();var bad=null;fe.hidden=true;
+ document.querySelectorAll('.f[data-req]').forEach(function(f){var c=f.querySelector('input,select,textarea'),ok=c.value.trim()!=='';f.classList.toggle('bad',!ok);if(!ok&&!bad)bad=c});
+ if(bad){bad.focus();return}
+ if(demo){show('thanks');return}
+ go.disabled=true;go.textContent='Sending…';
+ post({a:'submit',k:key,hp:document.querySelector('.hp input').value,name:v('name'),tag:v('min'),where:v('where'),what:v('what'),date:v('date'),start:to12(v('start')),end:to12(v('end')),cost:v('cost'),contact:v('who'),link:v('link'),pic:v('pic')})
+ .then(function(r){go.disabled=false;go.textContent='Send to Pastor';
+  if(r&&r.ok){form.reset();cnt.textContent='0';show('thanks')}
+  else if(r&&!r.err){show('old')}
+  else{fe.hidden=false}}).catch(function(){go.disabled=false;go.textContent='Send to Pastor';fe.hidden=false})});
+form.addEventListener('input',function(e){var f=e.target.closest('.f');if(f&&e.target.value.trim())f.classList.remove('bad')});
+if(!demo&&!key)show('old');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex, nofollow">
+<title>Approve an event | Bridgeway Events</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Montserrat:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--burg:#660000;--burg-deep:#520000;--night:#272727;--soft:#F5F7F9;--frost:#E8ECF0;--gold:#FACE1E;--support:#5A606D;--line:#DDE2E8;--edge:#737B83;--r:10px;
+--sans:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--serif:"DM Serif Display",Georgia,"Times New Roman",serif;
+--shadow:0 1px 2px rgba(0,0,0,.20),0 4px 10px rgba(0,0,0,.12)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--soft);color:var(--night);font:400 1rem/1.55 var(--sans)}
+.top{background:var(--burg-deep);color:#fff}
+.top .in{max-width:640px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:12px}
+.top img{height:34px;width:auto;display:block}
+.top span{font-weight:500;font-size:.9375rem;letter-spacing:.01em}
+main{max-width:640px;margin:0 auto;padding:28px 20px 56px}
+.card{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:24px 20px}
+.label{margin:0 0 4px;font-weight:600;font-size:.8125rem;letter-spacing:.06em;text-transform:uppercase;color:var(--burg)}
+h1{margin:0 0 10px;font:400 1.75rem/1.2 var(--serif)}
+.tag{display:inline-block;margin:0 0 14px;padding:4px 12px;border-radius:999px;background:var(--frost);font-weight:500;font-size:.875rem}
+dl{margin:0 0 20px}
+dt{margin:14px 0 2px;font-weight:600;font-size:.8125rem;letter-spacing:.04em;text-transform:uppercase;color:var(--support)}
+dd{margin:0;font-size:1rem}
+.btns{display:grid;gap:12px;margin-top:8px}
+.btn{min-height:52px;padding:0 24px;border-radius:var(--r);border:2px solid var(--burg);font:600 1rem/1 var(--sans);letter-spacing:.01em;cursor:pointer;transition:background .18s,color .18s}
+.btn.yes{background:var(--burg);color:#fff}
+.btn.yes:hover{background:var(--burg-deep);border-color:var(--burg-deep)}
+.btn.no{background:#fff;color:var(--burg)}
+.btn.no:hover{background:var(--frost)}
+.btn.lnk{display:grid;place-items:center;text-decoration:none}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+a{color:var(--burg);font-weight:500}
+.note{margin:16px 0 0;color:var(--support);font-size:.875rem}
+.done{text-align:center;padding:12px 4px}
+.done h2{margin:0 0 8px;font:400 1.5rem/1.25 var(--serif)}
+.done p{margin:0 0 10px}
+.tick{width:56px;height:56px;border-radius:50%;background:var(--burg);color:#fff;display:grid;place-items:center;margin:0 auto 14px;font-size:1.75rem;line-height:1}
+.tick.pause{background:var(--support)}
+[hidden]{display:none!important}
+.demo{max-width:640px;margin:0 auto;padding:12px 20px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9375rem}
+.demo b{font-weight:600}
+.demo button{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#fff;color:var(--night);font:500 .9375rem/1 var(--sans);cursor:pointer;box-shadow:var(--shadow)}
+.demo button[aria-pressed=true]{background:var(--burg);color:#fff}
+.demo button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (min-width:700px){h1{font-size:2.125rem}.card{padding:32px 32px}.btns{grid-template-columns:1fr 1fr}main{padding-top:40px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><img src="img/glyph-white.svg" alt="" width="70" height="34"><span>Bridgeway Events</span></div></header>
+
+<div class="demo" role="group" aria-label="Drawing only"><b>For this drawing only:</b>
+<button type="button" data-s="wait" aria-pressed="true">Waiting for OK</button>
+<button type="button" data-s="yes" aria-pressed="false">After Approve</button>
+<button type="button" data-s="no" aria-pressed="false">After Not yet</button>
+<button type="button" data-s="used" aria-pressed="false">Link already used</button></div>
+
+<main id="main">
+<section class="card" id="s-wait" aria-labelledby="t-wait" hidden>
+<p class="label">An event is waiting for your OK</p>
+<h1 id="t-wait">Men’s Breakfast</h1>
+<p class="tag" id="tag">Men’s Ministry</p>
+<dl id="dl"></dl>
+<div class="btns">
+<button class="btn yes" type="button" id="b-yes">Approve</button>
+<button class="btn no" type="button" id="b-no">Not yet</button>
+</div>
+<p class="note">Approve puts it on the church website. You can take it off again from <a class="list" href="walk-approved.html">Approved events</a>.</p>
+</section>
+
+<section class="card done" id="s-load" aria-live="polite"><p>One moment&hellip;</p></section>
+
+<section class="card done" id="s-yes" aria-live="polite" hidden>
+<div class="tick" aria-hidden="true">&#10003;</div>
+<h2>Approved. It is on the website.</h2>
+<p id="y-name"></p>
+<div class="btns"><a class="btn no lnk list" href="walk-approved.html">See approved events</a></div>
+<p class="note">Changed your mind? Open Approved events and tap Take off website.</p>
+</section>
+
+<section class="card done" id="s-no" aria-live="polite" hidden>
+<div class="tick pause" aria-hidden="true">&ndash;</div>
+<h2>Not yet. We have left it off the website.</h2>
+<p>Nothing was shown to the public. You can approve it later from the same email.</p>
+</section>
+
+<section class="card done" id="s-used" aria-live="polite" hidden>
+<h2>This link is no longer active</h2>
+<p>This event has already been dealt with, or the link is not quite right. To change an event, open Approved events, or ask Bill.</p>
+<div class="btns"><a class="btn no lnk list" href="walk-approved.html" id="u-list" hidden>See approved events</a></div>
+</section>
+
+<section class="card done" id="s-err" aria-live="polite" hidden>
+<h2>Something went wrong</h2>
+<p>Please try again in a moment. If it keeps happening, tell Bill.</p>
+</section>
+</main>
+
+<script>
+(function(){
+var API='https://script.google.com/macros/s/AKfycbwH0H5wqqU9KBcA98giyUJ6OmY4LZoWk90g8lxXAlBWr7_fcCDdmCws-CNoo4B-AeSY/exec',q=new URLSearchParams(location.search),demo=q.get('demo')==='1';
+if(!demo){var dm=document.querySelector('.demo');if(dm)dm.hidden=true}
+var MON=['January','February','March','April','May','June','July','August','September','October','November','December'],DAY=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function ymd(s){var p=String(s).split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]))}
+function t12(t){return String(t).replace(/ ?(AM|PM)/i,function(m,a){return a.toLowerCase()}).replace(':00','')}
+function when(e){var d=ymd(e.date),s=DAY[d.getUTCDay()]+' '+d.getUTCDate()+' '+MON[d.getUTCMonth()];if(e.start)s+=', '+t12(e.start)+(e.end?' to '+t12(e.end):'');return s}
+function dm(s){var d=ymd(s);return d.getUTCDate()+' '+MON[d.getUTCMonth()]}
+function post(o){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)}).then(function(r){return r.json()})}
+
+var tok=q.get('t')||'',LK='',ids=['wait','load','yes','no','used','err'];
+var SAMPLE={name:'Men’s Breakfast',tag:'Men’s Ministry',date:'2027-01-16',start:'8:00 AM',end:'10:00 AM',where:'Havelock North Intermediate',what:'Good food, a short talk from God’s Word and time to meet other men.',cost:'Free',contact:'Mark, 021 555 0123',link:''};
+function show(x){ids.forEach(function(i){document.getElementById('s-'+i).hidden=(i!==x)});document.querySelectorAll('[data-s]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.s===x)});window.scrollTo(0,0)}
+function fill(e){document.getElementById('t-wait').textContent=e.name;document.getElementById('tag').textContent=e.tag;document.getElementById('y-name').textContent=e.name+' now shows on the Events page.';
+ document.getElementById('dl').innerHTML='<dt>When</dt><dd>'+esc(when(e))+'</dd><dt>Where</dt><dd>'+esc(e.where)+'</dd><dt>What it is</dt><dd>'+esc(e.what)+'</dd>'+(e.cost?'<dt>Cost</dt><dd>'+esc(e.cost)+'</dd>':'')+'<dt>Sent in by</dt><dd>'+esc(e.contact)+'</dd>'+(e.link?'<dt>Sign-up link</dt><dd>'+esc(e.link)+'</dd>':'')}
+function setList(){if(!LK)return;document.querySelectorAll('a.list').forEach(function(a){a.href='walk-approved.html?k='+LK});document.getElementById('u-list').hidden=false}
+function decide(d){document.getElementById('b-yes').disabled=true;document.getElementById('b-no').disabled=true;
+ post({a:'decide',t:tok,d:d}).then(function(r){document.getElementById('b-yes').disabled=false;document.getElementById('b-no').disabled=false;
+  if(r&&r.ok&&r.state){LK=r.lk;setList();show(r.state==='approved'?'yes':'no')}else if(r&&r.used){LK=r.lk;setList();show('used')}else show('err')}).catch(function(){show('err')})}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-s],#b-yes,#b-no');if(!b)return;
+ if(demo&&b.dataset.s){show(b.dataset.s);return}
+ if(b.id==='b-yes'){if(demo)show('yes');else decide('approve')}
+ if(b.id==='b-no'){if(demo)show('no');else decide('no')}});
+if(demo){fill(SAMPLE);show('wait')}
+else if(!tok){show('used')}
+else{show('load');fetch(API+'?a=ev&t='+encodeURIComponent(tok)).then(function(r){return r.json()}).then(function(r){
+  if(!r||!r.ok){show('used');return}LK=r.lk;
+  if(r.status==='approved'||r.status==='off'){setList();show('used');return}
+  fill(r.ev);show('wait')}).catch(function(){show('err')})}
+})();
+</script>
+</body>
+</html>

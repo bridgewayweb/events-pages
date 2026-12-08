@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex, nofollow">
+<title>Approved events | Bridgeway Events</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Montserrat:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--burg:#660000;--burg-deep:#520000;--night:#272727;--soft:#F5F7F9;--frost:#E8ECF0;--gold:#FACE1E;--support:#5A606D;--line:#DDE2E8;--r:10px;
+--sans:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--serif:"DM Serif Display",Georgia,"Times New Roman",serif;
+--shadow:0 1px 2px rgba(0,0,0,.20),0 4px 10px rgba(0,0,0,.12)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--soft);color:var(--night);font:400 1rem/1.55 var(--sans)}
+.top{background:var(--burg-deep);color:#fff}
+.top .in{max-width:640px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:12px}
+.top img{height:34px;width:auto;display:block}
+.top span{font-weight:500;font-size:.9375rem;letter-spacing:.01em}
+main{max-width:640px;margin:0 auto;padding:28px 20px 56px}
+h1{margin:0 0 6px;font:400 1.75rem/1.2 var(--serif)}
+.sub{margin:0 0 20px;color:var(--support)}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.row{display:block;width:100%;text-align:left;background:#fff;border:0;border-radius:var(--r);box-shadow:var(--shadow);padding:16px 18px;min-height:64px;font:inherit;color:inherit;cursor:pointer;transition:box-shadow .18s}
+.row:hover{box-shadow:0 2px 3px rgba(0,0,0,.20),0 7px 14px rgba(0,0,0,.14)}
+.row:focus-visible,.btn:focus-visible,.demo button:focus-visible,.back:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.row .n{display:block;font:400 1.25rem/1.25 var(--serif);margin:0 0 4px}
+.row .m{display:block;color:var(--support);font-size:.875rem}
+.pill{display:inline-block;margin:8px 0 0;padding:3px 12px;border-radius:999px;font-weight:600;font-size:.8125rem;background:#E7F1E4;color:#1F4A16}
+.pill.off{background:var(--frost);color:var(--night)}
+.card{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:24px 20px}
+.label{margin:0 0 4px;font-weight:600;font-size:.8125rem;letter-spacing:.06em;text-transform:uppercase;color:var(--burg)}
+.card h2{margin:0 0 10px;font:400 1.75rem/1.2 var(--serif)}
+dl{margin:0 0 20px}
+dt{margin:14px 0 2px;font-weight:600;font-size:.8125rem;letter-spacing:.04em;text-transform:uppercase;color:var(--support)}
+dd{margin:0}
+.btn{width:100%;min-height:52px;padding:0 24px;border-radius:var(--r);border:2px solid var(--burg);font:600 1rem/1 var(--sans);letter-spacing:.01em;cursor:pointer;transition:background .18s,color .18s}
+.btn.off{background:#fff;color:var(--burg)}
+.btn.off:hover{background:var(--frost)}
+.btn.on{background:var(--burg);color:#fff}
+.btn.on:hover{background:var(--burg-deep);border-color:var(--burg-deep)}
+.back{display:inline-flex;align-items:center;min-height:44px;margin:0 0 12px;padding:0;background:none;border:0;color:var(--burg);font:600 1rem/1 var(--sans);cursor:pointer}
+.note{margin:14px 0 0;color:var(--support);font-size:.875rem}
+.empty{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:28px 20px;text-align:center}
+.empty h2{margin:0 0 8px;font:400 1.5rem/1.25 var(--serif)}
+[hidden]{display:none!important}
+.demo{max-width:640px;margin:0 auto;padding:12px 20px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9375rem}
+.demo b{font-weight:600}
+.demo button{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#fff;color:var(--night);font:500 .9375rem/1 var(--sans);cursor:pointer;box-shadow:var(--shadow)}
+.demo button[aria-pressed=true]{background:var(--burg);color:#fff}
+@media (min-width:700px){h1{font-size:2.125rem}.card{padding:32px}main{padding-top:40px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><img src="img/glyph-white.svg" alt="" width="70" height="34"><span>Bridgeway Events</span></div></header>
+
+<div class="demo" role="group" aria-label="Drawing only"><b>For this drawing only:</b>
+<button type="button" data-d="some" aria-pressed="true">With events</button>
+<button type="button" data-d="none" aria-pressed="false">Nothing approved yet</button></div>
+
+<main id="main">
+<section id="v-list" aria-labelledby="t-list">
+<h1 id="t-list">Approved events</h1>
+<p class="sub">Tap an event to look at it, or to take it off the website.</p>
+<p class="sub" id="msg" hidden></p>
+<ul class="list" id="list"></ul>
+<div class="empty" id="empty" hidden><h2>Nothing approved yet</h2><p>When you approve an event it will appear here.</p></div>
+</section>
+
+<section id="v-one" hidden aria-live="polite">
+<button class="back" type="button" id="back">&larr; All approved events</button>
+<div class="card">
+<p class="label" id="o-state"></p>
+<h2 id="o-name"></h2>
+<dl id="o-dl"></dl>
+<button class="btn" type="button" id="o-btn"></button>
+<p class="note" id="o-note"></p>
+</div>
+</section>
+</main>
+
+<script>
+(function(){
+var API='https://script.google.com/macros/s/AKfycbwH0H5wqqU9KBcA98giyUJ6OmY4LZoWk90g8lxXAlBWr7_fcCDdmCws-CNoo4B-AeSY/exec',q=new URLSearchParams(location.search),demo=q.get('demo')==='1';
+if(!demo){var dm=document.querySelector('.demo');if(dm)dm.hidden=true}
+var MON=['January','February','March','April','May','June','July','August','September','October','November','December'],DAY=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function ymd(s){var p=String(s).split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]))}
+function t12(t){return String(t).replace(/ ?(AM|PM)/i,function(m,a){return a.toLowerCase()}).replace(':00','')}
+function when(e){var d=ymd(e.date),s=DAY[d.getUTCDay()]+' '+d.getUTCDate()+' '+MON[d.getUTCMonth()];if(e.start)s+=', '+t12(e.start)+(e.end?' to '+t12(e.end):'');return s}
+function dm(s){var d=ymd(s);return d.getUTCDate()+' '+MON[d.getUTCMonth()]}
+function post(o){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)}).then(function(r){return r.json()})}
+
+var key=q.get('k')||'',EV=[],cur=null;
+var DEMO=[
+{id:'1',st:'approved',ap:'2026-12-09',e:{name:'Men’s Breakfast',tag:'Men’s Ministry',date:'2027-01-16',start:'8:00 AM',end:'10:00 AM',where:'Havelock North Intermediate',what:'Good food, a short talk from God’s Word and time to meet other men.',cost:'Free',contact:'Mark, 021 555 0123'}},
+{id:'2',st:'approved',ap:'2026-12-08',e:{name:'Summer Park Gathering',tag:'Families',date:'2027-01-23',start:'11:00 AM',end:'2:00 PM',where:'Duart Park, Havelock North',what:'Bring a picnic and a friend. Games for the kids and a long, easy afternoon together.',cost:'Free',contact:'Sarah, 021 555 0148'}},
+{id:'3',st:'off',ap:'2026-12-02',e:{name:'Ladies’ Retreat',tag:'Women',date:'2027-03-20',start:'9:00 AM',end:'4:00 PM',where:'Venue to be confirmed',what:'A day to be refreshed in God’s Word, with good company and good food.',cost:'$45',contact:'Ruth, 021 555 0177'}}];
+var list=document.getElementById('list'),empty=document.getElementById('empty'),vl=document.getElementById('v-list'),vo=document.getElementById('v-one'),msg=document.getElementById('msg');
+function draw(){list.innerHTML='';empty.hidden=EV.length>0;
+ EV.forEach(function(it,i){var on=it.st==='approved',li=document.createElement('li');
+  li.innerHTML='<button class="row" type="button" data-i="'+i+'"><span class="n">'+esc(it.e.name)+'</span><span class="m">'+esc(when(it.e))+'</span><span class="m">Approved '+esc(dm(it.ap))+'</span><span class="pill'+(on?'':' off')+'">'+(on?'On the website':'Taken off the website')+'</span></button>';list.appendChild(li)})}
+function one(i){cur=i;var it=EV[i],e=it.e;vl.hidden=true;vo.hidden=false;
+ document.getElementById('o-name').textContent=e.name;
+ document.getElementById('o-dl').innerHTML='<dt>When</dt><dd>'+esc(when(e))+'</dd><dt>Where</dt><dd>'+esc(e.where)+'</dd><dt>What it is</dt><dd>'+esc(e.what)+'</dd>'+(e.cost?'<dt>Cost</dt><dd>'+esc(e.cost)+'</dd>':'')+'<dt>Sent in by</dt><dd>'+esc(e.contact)+'</dd><dt>Approved</dt><dd>'+esc(dm(it.ap))+'</dd>';
+ state();window.scrollTo(0,0)}
+function state(){var it=EV[cur],on=it.st==='approved',b=document.getElementById('o-btn');b.disabled=false;
+ document.getElementById('o-state').textContent=on?'On the website now':'Not on the website';
+ b.textContent=on?'Take off website':'Put back on website';b.className='btn '+(on?'off':'on');
+ document.getElementById('o-note').textContent=on?'It disappears from the Events page. You can put it back at any time.':'It is hidden from the public. Put it back and it shows on the Events page.'}
+function toggle(){var it=EV[cur],on=it.st!=='approved',b=document.getElementById('o-btn');
+ if(demo){it.st=on?'approved':'off';state();return}
+ b.disabled=true;post({a:'toggle',k:key,id:it.id,on:on}).then(function(r){if(r&&r.ok){it.st=on?'approved':'off';state()}else{b.disabled=false;document.getElementById('o-note').textContent='That did not work. Please try again.'}}).catch(function(){b.disabled=false;document.getElementById('o-note').textContent='That did not work. Please try again.'})}
+document.addEventListener('click',function(ev){
+ var r=ev.target.closest('.row');if(r){one(+r.dataset.i);return}
+ if(ev.target.id==='back'){vo.hidden=true;vl.hidden=false;draw();return}
+ if(ev.target.id==='o-btn'){toggle();return}
+ var d=ev.target.closest('[data-d]');if(d&&demo){document.querySelectorAll('[data-d]').forEach(function(x){x.setAttribute('aria-pressed',x===d)});EV=d.dataset.d==='none'?[]:DEMO.slice();vo.hidden=true;vl.hidden=false;draw()}});
+function oops(t){msg.textContent=t;msg.hidden=false;empty.hidden=true;list.innerHTML=''}
+if(demo){EV=DEMO.slice();draw()}
+else if(!key){oops('This link is not quite right. Please use the link from your email, or ask Bill.')}
+else{msg.textContent='One moment…';msg.hidden=false;
+ fetch(API+'?a=list&k='+encodeURIComponent(key)).then(function(r){return r.json()}).then(function(r){
+  if(!r||!r.ok){oops('This link is not quite right. Please use the link from your email, or ask Bill.');return}
+  msg.hidden=true;EV=r.items.map(function(x){return {id:x.id,st:x.status,ap:x.decided,e:x.ev}});draw()}).catch(function(){oops('Something went wrong. Please try again in a moment.')})}
+})();
+</script>
+</body>
+</html>
