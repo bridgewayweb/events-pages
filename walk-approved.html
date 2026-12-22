@@ -84,7 +84,7 @@ dd{margin:0}
 <script>
 (function(){
 var API='https://script.google.com/macros/s/AKfycbwH0H5wqqU9KBcA98giyUJ6OmY4LZoWk90g8lxXAlBWr7_fcCDdmCws-CNoo4B-AeSY/exec',q=new URLSearchParams(location.search),demo=q.get('demo')==='1';
-if(!demo){var dm=document.querySelector('.demo');if(dm)dm.hidden=true}
+if(!demo){var strip=document.querySelector('.demo');if(strip)strip.hidden=true}
 var MON=['January','February','March','April','May','June','July','August','September','October','November','December'],DAY=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function ymd(s){var p=String(s).split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]))}

@@ -64,7 +64,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,.btn:focus-visib
 <main>
 <section id="s-form" aria-labelledby="t-form">
 <h1 id="t-form">Tell us about your event</h1>
-<p class="sub">Fill this in and Pastor will look it over. Once he approves it, it appears on the church website.</p>
+<p class="sub">Fill this in to send your event for approval. Once it is approved, it will be put on the church website.</p>
 <form class="card" id="form" novalidate>
 <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" tabindex="-1" autocomplete="off"></label></div>
 
@@ -94,15 +94,15 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,.btn:focus-visib
 <div class="f"><label for="pic">Picture link <span class="opt">(optional)</span></label><p class="help">A link to a flyer or photo, if you have one.</p><input id="pic" type="url" inputmode="url" placeholder="https://" autocomplete="off"></div>
 
 <p class="err" id="formerr" style="display:block;margin:0 0 12px" hidden>That did not send. Please check your connection and try again.</p>
-<button class="btn" type="submit" id="go">Send to Pastor</button>
-<p class="note">You do not need to sign in. Nothing shows on the website until Pastor approves it.</p>
+<button class="btn" type="submit" id="go">Send for Approval</button>
+<p class="note">You do not need to sign in. Nothing shows on the website until it is approved.</p>
 </form>
 </section>
 
 <section class="card done" id="s-thanks" aria-live="polite" hidden>
 <div class="tick" aria-hidden="true">&#10003;</div>
-<h2>Thank you. Your event has been sent.</h2>
-<p>Pastor will look it over. Once he approves it, it will appear on the church website.</p>
+<h2>Thank you. Your event has been sent for approval.</h2>
+<p>Once it is approved, it will be put on the church website.</p>
 <button class="btn again" type="button" data-s="form">Send in another event</button>
 </section>
 
@@ -138,10 +138,10 @@ form.addEventListener('submit',function(e){e.preventDefault();var bad=null;fe.hi
  if(demo){show('thanks');return}
  go.disabled=true;go.textContent='Sending…';
  post({a:'submit',k:key,hp:document.querySelector('.hp input').value,name:v('name'),tag:v('min'),where:v('where'),what:v('what'),date:v('date'),start:to12(v('start')),end:to12(v('end')),cost:v('cost'),contact:v('who'),link:v('link'),pic:v('pic')})
- .then(function(r){go.disabled=false;go.textContent='Send to Pastor';
+ .then(function(r){go.disabled=false;go.textContent='Send for Approval';
   if(r&&r.ok){form.reset();cnt.textContent='0';show('thanks')}
   else if(r&&!r.err){show('old')}
-  else{fe.hidden=false}}).catch(function(){go.disabled=false;go.textContent='Send to Pastor';fe.hidden=false})});
+  else{fe.hidden=false}}).catch(function(){go.disabled=false;go.textContent='Send for Approval';fe.hidden=false})});
 form.addEventListener('input',function(e){var f=e.target.closest('.f');if(f&&e.target.value.trim())f.classList.remove('bad')});
 if(!demo&&!key)show('old');
 })();
