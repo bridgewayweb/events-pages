@@ -81,6 +81,7 @@ dd{margin:0}
 </section>
 </main>
 
+<script src="web-support.js"></script>
 <script>
 (function(){
 var API='https://script.google.com/macros/s/AKfycbwH0H5wqqU9KBcA98giyUJ6OmY4LZoWk90g8lxXAlBWr7_fcCDdmCws-CNoo4B-AeSY/exec',q=new URLSearchParams(location.search),demo=q.get('demo')==='1';
@@ -118,12 +119,12 @@ document.addEventListener('click',function(ev){
  if(ev.target.id==='back'){vo.hidden=true;vl.hidden=false;draw();return}
  if(ev.target.id==='o-btn'){toggle();return}
  var d=ev.target.closest('[data-d]');if(d&&demo){document.querySelectorAll('[data-d]').forEach(function(x){x.setAttribute('aria-pressed',x===d)});EV=d.dataset.d==='none'?[]:DEMO.slice();vo.hidden=true;vl.hidden=false;draw()}});
-function oops(t){msg.textContent=t;msg.hidden=false;empty.hidden=true;list.innerHTML=''}
+function oops(t){msg.textContent=t;if(window.webSupport)webSupport(msg);msg.hidden=false;empty.hidden=true;list.innerHTML=''}
 if(demo){EV=DEMO.slice();draw()}
-else if(!key){oops('This link is not quite right. Please use the link from your email, or ask Bill.')}
+else if(!key){oops('This link is not quite right. Please use the link from your email, or contact church web support.')}
 else{msg.textContent='One moment…';msg.hidden=false;
  fetch(API+'?a=list&k='+encodeURIComponent(key)).then(function(r){return r.json()}).then(function(r){
-  if(!r||!r.ok){oops('This link is not quite right. Please use the link from your email, or ask Bill.');return}
+  if(!r||!r.ok){oops('This link is not quite right. Please use the link from your email, or contact church web support.');return}
   msg.hidden=true;EV=r.items.map(function(x){return {id:x.id,st:x.status,ap:x.decided,e:x.ev}});draw()}).catch(function(){oops('Something went wrong. Please try again in a moment.')})}
 })();
 </script>
